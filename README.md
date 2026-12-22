@@ -1,5 +1,5 @@
-# NPC Main-Character Comedy
+# Aufräumen statt Arbeiten – Comedy
 
-Gen-Z-Comedy: POV, du betrittst den Raum – alle anderen sind NPCs.
+Visuell intensives Comedy-Video: „Erst aufräumen, dann arbeiten.“ Punchline: „Die Arbeit ist noch nicht geschrieben.“
 
 Das fertige MP4 ist 15 Sekunden lang, 9:16 und liegt auf diesem Branch.
