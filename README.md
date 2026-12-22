@@ -1,5 +1,5 @@
-# TikTok Video
+# Doomsday Comedy Sketch
 
-Vertikales TikTok-Concept: „Ich wollte nur 2 Minuten TikTok gucken – es wurden 147 Videos.“
+Vertikales Comedy-Video im „Doomsday Interview“-Format: Ein dramatisches Interview trifft auf einen unbeeindruckten Freund.
 
-Das fertige MP4 wird auf einem separaten Branch bereitgestellt.
+Das fertige MP4 ist 15 Sekunden lang, 9:16 und liegt auf diesem Branch.
