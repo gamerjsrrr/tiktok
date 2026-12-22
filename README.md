@@ -1,5 +1,5 @@
-# Aufräumen statt Arbeiten – Comedy
+# Horror Story – Der Keller
 
-Visuell intensives Comedy-Video: „Erst aufräumen, dann arbeiten.“ Punchline: „Die Arbeit ist noch nicht geschrieben.“
+Eine kurze, nicht grafische Horror-Story: Ein Geräusch im Keller, eine Treppe hinunter – und ein Twist.
 
 Das fertige MP4 ist 15 Sekunden lang, 9:16 und liegt auf diesem Branch.
