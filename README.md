@@ -1,5 +1,5 @@
-# TikTok Video
+# Horror Story – Der Keller
 
-Vertikales TikTok-Concept: „Ich wollte nur 2 Minuten TikTok gucken – es wurden 147 Videos.“
+Eine kurze, nicht grafische Horror-Story: Ein Geräusch im Keller, eine Treppe hinunter – und ein Twist.
 
-Das fertige MP4 wird auf einem separaten Branch bereitgestellt.
+Das fertige MP4 ist 15 Sekunden lang, 9:16 und liegt auf diesem Branch.
