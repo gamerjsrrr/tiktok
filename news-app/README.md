@@ -15,7 +15,7 @@ Native Android-App mit Kotlin und Jetpack Compose für die neuesten Nachrichtenv
 
 ## APK
 
-Der installable Debug-Build liegt unter `dist/nachrichten-app-debug.apk`.
+Der installable Debug-Build liegt unter `dist/nachrichten-app-1.1-tiktok.apk`.
 
 ## Bauen
 
@@ -25,7 +25,7 @@ Voraussetzungen: JDK 17 oder neuer und Android SDK Platform 35.
 export ANDROID_HOME=/pfad/zum/android-sdk
 ./gradlew testDebugUnitTest assembleDebug
 mkdir -p dist
-cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-debug.apk
+cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-1.1-tiktok.apk
 ```
 
 ## Videoquellen
