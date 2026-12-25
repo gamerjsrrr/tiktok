@@ -246,6 +246,8 @@ private fun VideoDetail(video: NewsVideo, modifier: Modifier = Modifier) {
     }
 }
 
+private const val PLAYER_BASE_URL = "https://github.com/gamerjsrrr/tiktok/"
+
 @Composable
 private fun VideoPlayer(videoId: String, modifier: Modifier = Modifier) {
     AndroidView(
@@ -260,9 +262,23 @@ private fun VideoPlayer(videoId: String, modifier: Modifier = Modifier) {
             }
         },
         update = { webView ->
-            val url = "https://www.youtube.com/embed/$videoId?autoplay=1&rel=0"
-            if (webView.url != url) {
-                webView.loadUrl(url)
+            if (webView.tag != videoId) {
+                webView.tag = videoId
+                val encodedVideoId = Uri.encode(videoId)
+                val html = """
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <meta name="referrer" content="strict-origin-when-cross-origin">
+                    <style>html, body, iframe { margin: 0; padding: 0; width: 100%; height: 100%; border: 0; }</style>
+                    </head>
+                    <body>
+                    <iframe src="https://www.youtube.com/embed/$encodedVideoId?autoplay=1&amp;rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </body>
+                    </html>
+                """.trimIndent()
+                webView.loadDataWithBaseURL(PLAYER_BASE_URL, html, "text/html", "UTF-8", null)
             }
         },
         onRelease = { webView ->

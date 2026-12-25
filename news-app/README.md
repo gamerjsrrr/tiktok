@@ -32,3 +32,7 @@ cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-debug.apk
 - France 24: https://www.youtube.com/@FRANCE24
 - Al Jazeera: https://www.youtube.com/@AlJazeeraEnglish
 - Reuters: https://www.youtube.com/@Reuters
+
+## Video-Player
+
+Der WebView-Player sendet eine HTTPS-Referer-URL, um YouTube-Fehler 153 zu vermeiden. Für eine später registrierte App sollte `PLAYER_BASE_URL` in `NewsScreen.kt` durch die mit dem Store registrierte App-ID oder Domain ersetzt werden.
