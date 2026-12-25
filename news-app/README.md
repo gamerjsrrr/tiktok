@@ -4,10 +4,12 @@ Native Android-App mit Kotlin und Jetpack Compose für die neuesten Nachrichtenv
 
 ## Funktionen
 
-- Kombinierter Video-Feed von DW, France 24, Al Jazeera und Reuters
+- TikTok-artiger vertikaler Fullscreen-Feed
+- Wischen zwischen Videos und seitliche Navigationsbuttons
+- Kombinierter Feed von DW, France 24, Al Jazeera und Reuters
 - Filter nach Nachrichtensender
 - Neueste Videos nach Veröffentlichungsdatum sortiert
-- Video-Thumbnails und In-App-Wiedergabe über WebView
+- In-App-Wiedergabe über hardwarebeschleunigten WebView-Player
 - Öffnen des Originalvideos auf YouTube
 - Aktualisieren und Fehlerzustände mit erneutem Versuch
 
@@ -35,4 +37,4 @@ cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-debug.apk
 
 ## Video-Player
 
-Der WebView-Player sendet eine HTTPS-Referer-URL, um YouTube-Fehler 153 zu vermeiden. Für eine später registrierte App sollte `PLAYER_BASE_URL` in `NewsScreen.kt` durch die mit dem Store registrierte App-ID oder Domain ersetzt werden.
+Der WebView-Player sendet eine HTTPS-Referer-URL, um YouTube-Fehler 153 zu vermeiden, und verwendet hardwarebeschleunigte Videowiedergabe. Für eine später registrierte App sollte `PLAYER_BASE_URL` in `NewsScreen.kt` durch die mit dem Store registrierte App-ID oder Domain ersetzt werden.

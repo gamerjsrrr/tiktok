@@ -15,7 +15,6 @@ data class NewsUiState(
     val videos: List<NewsVideo> = emptyList(),
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
-    val selectedVideo: NewsVideo? = null,
 )
 
 class NewsViewModel : ViewModel() {
@@ -40,14 +39,6 @@ class NewsViewModel : ViewModel() {
         load(_uiState.value.selectedSource)
     }
 
-    fun openVideo(video: NewsVideo) {
-        _uiState.update { it.copy(selectedVideo = video) }
-    }
-
-    fun closeVideo() {
-        _uiState.update { it.copy(selectedVideo = null) }
-    }
-
     private fun load(source: NewsSource?) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -57,7 +48,6 @@ class NewsViewModel : ViewModel() {
                     videos = emptyList(),
                     isLoading = true,
                     errorMessage = null,
-                    selectedVideo = null,
                 )
             }
             try {
