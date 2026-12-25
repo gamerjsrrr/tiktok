@@ -3,6 +3,7 @@ package com.example.nachrichten
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
@@ -240,7 +241,7 @@ private fun VideoDetail(video: NewsVideo, modifier: Modifier = Modifier) {
             },
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Auf YouTube öffnen")
+            Text("Extern auf YouTube öffnen")
         }
     }
 }
@@ -255,10 +256,11 @@ private fun VideoPlayer(videoId: String, modifier: Modifier = Modifier) {
                 settings.domStorageEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
                 webViewClient = WebViewClient()
+                webChromeClient = WebChromeClient()
             }
         },
         update = { webView ->
-            val url = "https://www.youtube.com/embed/$videoId"
+            val url = "https://www.youtube.com/embed/$videoId?autoplay=1&rel=0"
             if (webView.url != url) {
                 webView.loadUrl(url)
             }
