@@ -1,13 +1,14 @@
 package com.example.nachrichten
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import android.view.MotionEvent
 import android.view.View
-import android.webkit.WebChromeClient
-import android.webkit.WebView
-import android.webkit.WebViewClient
+import android.view.ViewGroup
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,10 +37,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -49,14 +55,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.FullscreenListener
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.options.IFramePlayerOptions
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 private val TikTokPink = Color(0xFFFF2D55)
 private val TikTokCyan = Color(0xFF25F4EE)
-private const val PLAYER_BASE_URL = "https://github.com/gamerjsrrr/tiktok/"
-
+private const val PLAYER_ORIGIN = "https://com.example.nachrichten"
 @Composable
 fun NewsScreen(viewModel: NewsViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
@@ -342,18 +353,74 @@ private fun VideoPlayer(
     modifier: Modifier = Modifier,
     onNavigate: (Int) -> Unit,
 ) {
+    key(videoId) {
+        YouTubeVideoPlayer(
+            videoId = videoId,
+            modifier = modifier,
+            onNavigate = onNavigate,
+        )
+    }
+}
+
+@Composable
+private fun YouTubeVideoPlayer(
+    videoId: String,
+    modifier: Modifier = Modifier,
+    onNavigate: (Int) -> Unit,
+) {
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    val lifecycleOwner = activity as? LifecycleOwner
+    var playerView by remember { mutableStateOf<YouTubePlayerView?>(null) }
+    var fullScreenView by remember { mutableStateOf<View?>(null) }
+
     AndroidView(
         modifier = modifier,
-        factory = { context ->
-            var downY = 0f
-            WebView(context).apply {
-                settings.javaScriptEnabled = true
-                settings.domStorageEnabled = true
-                settings.mediaPlaybackRequiresUserGesture = false
+        factory = { ctx ->
+            YouTubePlayerView(ctx).apply {
+                enableAutomaticInitialization = false
                 setBackgroundColor(android.graphics.Color.BLACK)
                 setLayerType(View.LAYER_TYPE_HARDWARE, null)
-                webViewClient = WebViewClient()
-                webChromeClient = WebChromeClient()
+                lifecycleOwner?.lifecycle?.addObserver(this)
+
+                val options = IFramePlayerOptions.Builder()
+                    .controls(1)
+                    .fullscreen(1)
+                    .autoplay(0)
+                    .ivLoadPolicy(3)
+                    .origin(PLAYER_ORIGIN)
+                    .build()
+
+                initialize(
+                    object : AbstractYouTubePlayerListener() {
+                        override fun onReady(player: YouTubePlayer) {
+                            player.loadVideo(videoId, 0f)
+                        }
+                    },
+                    options,
+                )
+
+                addFullscreenListener(object : FullscreenListener {
+                    override fun onEnterFullscreen(fullscreenView: View, exitFullscreen: () -> Unit) {
+                        val decor = activity?.window?.decorView as? ViewGroup ?: return
+                        decor.addView(
+                            fullscreenView,
+                            ViewGroup.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                            ),
+                        )
+                        fullScreenView = fullscreenView
+                    }
+
+                    override fun onExitFullscreen() {
+                        val decor = activity?.window?.decorView as? ViewGroup ?: return
+                        fullScreenView?.let { decor.removeView(it) }
+                        fullScreenView = null
+                    }
+                })
+
+                var downY = 0f
                 setOnTouchListener { _, event ->
                     when (event.actionMasked) {
                         MotionEvent.ACTION_DOWN -> downY = event.rawY
@@ -366,31 +433,27 @@ private fun VideoPlayer(
                     }
                     false
                 }
+                playerView = this
             }
-        },
-        update = { webView ->
-            if (webView.tag != videoId) {
-                webView.tag = videoId
-                val encodedVideoId = Uri.encode(videoId)
-                val html = """
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <meta name="referrer" content="strict-origin-when-cross-origin">
-                    <style>html, body, iframe { margin: 0; padding: 0; width: 100%; height: 100%; border: 0; }</style>
-                    </head>
-                    <body>
-                    <iframe src="https://www.youtube.com/embed/$encodedVideoId?autoplay=1&amp;rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                    </body>
-                    </html>
-                """.trimIndent()
-                webView.loadDataWithBaseURL(PLAYER_BASE_URL, html, "text/html", "UTF-8", null)
-            }
-        },
-        onRelease = { webView ->
-            webView.stopLoading()
-            webView.destroy()
         },
     )
+
+    DisposableEffect(lifecycleOwner, activity) {
+        onDispose {
+            val decor = activity?.window?.decorView as? ViewGroup
+            fullScreenView?.let { decor?.removeView(it) }
+            fullScreenView = null
+            playerView?.let {
+                lifecycleOwner?.lifecycle?.removeObserver(it)
+                it.release()
+            }
+            playerView = null
+        }
+    }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

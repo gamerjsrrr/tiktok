@@ -15,7 +15,7 @@ Native Android-App mit Kotlin und Jetpack Compose für die neuesten Nachrichtenv
 
 ## APK
 
-Der installable Debug-Build liegt unter `dist/nachrichten-app-1.1-tiktok.apk`.
+Der installable Debug-Build liegt unter `dist/nachrichten-app-1.2-player.apk`.
 
 ## Bauen
 
@@ -25,7 +25,7 @@ Voraussetzungen: JDK 17 oder neuer und Android SDK Platform 35.
 export ANDROID_HOME=/pfad/zum/android-sdk
 ./gradlew testDebugUnitTest assembleDebug
 mkdir -p dist
-cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-1.1-tiktok.apk
+cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-1.2-player.apk
 ```
 
 ## Videoquellen
@@ -37,4 +37,4 @@ cp app/build/outputs/apk/debug/app-debug.apk dist/nachrichten-app-1.1-tiktok.apk
 
 ## Video-Player
 
-Der WebView-Player sendet eine HTTPS-Referer-URL, um YouTube-Fehler 153 zu vermeiden, und verwendet hardwarebeschleunigte Videowiedergabe. Für eine später registrierte App sollte `PLAYER_BASE_URL` in `NewsScreen.kt` durch die mit dem Store registrierte App-ID oder Domain ersetzt werden.
+Der dedizierte YouTube-Player verwendet Lifecycle, Fullscreen und hardwarebeschleunigte Videowiedergabe. Für eine später registrierte App sollte `PLAYER_ORIGIN` in `NewsScreen.kt` durch die mit dem Store registrierte Domain ersetzt werden.
